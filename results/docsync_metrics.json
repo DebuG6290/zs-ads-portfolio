@@ -1,0 +1,258 @@
+{
+  "case_count": 14,
+  "repositories": [
+    "Kludex/starlette",
+    "encode/httpx"
+  ],
+  "dataset_sha256": "bac50579a15f820a2d086cf4e127dc3614e47bff7b1050a6de70e80c2b8bcdc7",
+  "embedder": "lsa",
+  "timing_repeats": 7,
+  "results": {
+    "bm25": {
+      "recall_at_5": {
+        "value": 0.5714285714285714,
+        "queries_scored": 14,
+        "queries_without_relevance_labels": 0,
+        "k": 5,
+        "aggregation": "macro",
+        "status": "measured"
+      },
+      "ndcg_at_10": 0.5458520103727156,
+      "warm_query_ms": {
+        "median": 0.6712625,
+        "p95": 1.234905,
+        "samples": 14,
+        "missing_or_invalid": 0,
+        "percentile_method": "nearest_rank"
+      },
+      "relevant_hits_at_5": 14,
+      "relevant_sections": 26
+    },
+    "dense": {
+      "recall_at_5": {
+        "value": 0.4523809523809524,
+        "queries_scored": 14,
+        "queries_without_relevance_labels": 0,
+        "k": 5,
+        "aggregation": "macro",
+        "status": "measured"
+      },
+      "ndcg_at_10": 0.4090367461776933,
+      "warm_query_ms": {
+        "median": 0.8105009999999999,
+        "p95": 1.153453,
+        "samples": 14,
+        "missing_or_invalid": 0,
+        "percentile_method": "nearest_rank"
+      },
+      "relevant_hits_at_5": 13,
+      "relevant_sections": 26
+    },
+    "rrf": {
+      "recall_at_5": {
+        "value": 0.44642857142857145,
+        "queries_scored": 14,
+        "queries_without_relevance_labels": 0,
+        "k": 5,
+        "aggregation": "macro",
+        "status": "measured"
+      },
+      "ndcg_at_10": 0.47804379991067464,
+      "warm_query_ms": {
+        "median": 1.528235,
+        "p95": 2.443741,
+        "samples": 14,
+        "missing_or_invalid": 0,
+        "percentile_method": "nearest_rank"
+      },
+      "relevant_hits_at_5": 13,
+      "relevant_sections": 26
+    },
+    "rrf_symbol_rerank": {
+      "recall_at_5": {
+        "value": 0.5,
+        "queries_scored": 14,
+        "queries_without_relevance_labels": 0,
+        "k": 5,
+        "aggregation": "macro",
+        "status": "measured"
+      },
+      "ndcg_at_10": 0.5538788051011618,
+      "warm_query_ms": {
+        "median": 1.916071,
+        "p95": 3.091245,
+        "samples": 14,
+        "missing_or_invalid": 0,
+        "percentile_method": "nearest_rank"
+      },
+      "relevant_hits_at_5": 13,
+      "relevant_sections": 26
+    }
+  },
+  "by_repository": {
+    "Kludex/starlette": {
+      "bm25": {
+        "recall_at_5": {
+          "value": 0.5555555555555556,
+          "queries_scored": 9,
+          "queries_without_relevance_labels": 0,
+          "k": 5,
+          "aggregation": "macro",
+          "status": "measured"
+        },
+        "ndcg_at_10": 0.5253636642568353,
+        "warm_query_ms": {
+          "median": 0.401726,
+          "p95": 1.186564,
+          "samples": 9,
+          "missing_or_invalid": 0,
+          "percentile_method": "nearest_rank"
+        },
+        "relevant_hits_at_5": 5,
+        "relevant_sections": 9
+      },
+      "dense": {
+        "recall_at_5": {
+          "value": 0.3333333333333333,
+          "queries_scored": 9,
+          "queries_without_relevance_labels": 0,
+          "k": 5,
+          "aggregation": "macro",
+          "status": "measured"
+        },
+        "ndcg_at_10": 0.2777777777777778,
+        "warm_query_ms": {
+          "median": 0.717503,
+          "p95": 1.153453,
+          "samples": 9,
+          "missing_or_invalid": 0,
+          "percentile_method": "nearest_rank"
+        },
+        "relevant_hits_at_5": 3,
+        "relevant_sections": 9
+      },
+      "rrf": {
+        "recall_at_5": {
+          "value": 0.3333333333333333,
+          "queries_scored": 9,
+          "queries_without_relevance_labels": 0,
+          "k": 5,
+          "aggregation": "macro",
+          "status": "measured"
+        },
+        "ndcg_at_10": 0.3628103425076413,
+        "warm_query_ms": {
+          "median": 1.136311,
+          "p95": 2.443741,
+          "samples": 9,
+          "missing_or_invalid": 0,
+          "percentile_method": "nearest_rank"
+        },
+        "relevant_hits_at_5": 3,
+        "relevant_sections": 9
+      },
+      "rrf_symbol_rerank": {
+        "recall_at_5": {
+          "value": 0.4444444444444444,
+          "queries_scored": 9,
+          "queries_without_relevance_labels": 0,
+          "k": 5,
+          "aggregation": "macro",
+          "status": "measured"
+        },
+        "ndcg_at_10": 0.4825937919763892,
+        "warm_query_ms": {
+          "median": 1.401073,
+          "p95": 3.091245,
+          "samples": 9,
+          "missing_or_invalid": 0,
+          "percentile_method": "nearest_rank"
+        },
+        "relevant_hits_at_5": 4,
+        "relevant_sections": 9
+      }
+    },
+    "encode/httpx": {
+      "bm25": {
+        "recall_at_5": {
+          "value": 0.6,
+          "queries_scored": 5,
+          "queries_without_relevance_labels": 0,
+          "k": 5,
+          "aggregation": "macro",
+          "status": "measured"
+        },
+        "ndcg_at_10": 0.5827310333813003,
+        "warm_query_ms": {
+          "median": 1.091458,
+          "p95": 1.234905,
+          "samples": 5,
+          "missing_or_invalid": 0,
+          "percentile_method": "nearest_rank"
+        },
+        "relevant_hits_at_5": 9,
+        "relevant_sections": 17
+      },
+      "dense": {
+        "recall_at_5": {
+          "value": 0.6666666666666666,
+          "queries_scored": 5,
+          "queries_without_relevance_labels": 0,
+          "k": 5,
+          "aggregation": "macro",
+          "status": "measured"
+        },
+        "ndcg_at_10": 0.6453028892975412,
+        "warm_query_ms": {
+          "median": 0.961357,
+          "p95": 1.025676,
+          "samples": 5,
+          "missing_or_invalid": 0,
+          "percentile_method": "nearest_rank"
+        },
+        "relevant_hits_at_5": 10,
+        "relevant_sections": 17
+      },
+      "rrf": {
+        "recall_at_5": {
+          "value": 0.65,
+          "queries_scored": 5,
+          "queries_without_relevance_labels": 0,
+          "k": 5,
+          "aggregation": "macro",
+          "status": "measured"
+        },
+        "ndcg_at_10": 0.6854640232361344,
+        "warm_query_ms": {
+          "median": 2.182035,
+          "p95": 2.242728,
+          "samples": 5,
+          "missing_or_invalid": 0,
+          "percentile_method": "nearest_rank"
+        },
+        "relevant_hits_at_5": 10,
+        "relevant_sections": 17
+      },
+      "rrf_symbol_rerank": {
+        "recall_at_5": {
+          "value": 0.6,
+          "queries_scored": 5,
+          "queries_without_relevance_labels": 0,
+          "k": 5,
+          "aggregation": "macro",
+          "status": "measured"
+        },
+        "ndcg_at_10": 0.6821918287257528,
+        "warm_query_ms": {
+          "median": 2.705057,
+          "p95": 2.765609,
+          "samples": 5,
+          "missing_or_invalid": 0,
+          "percentile_method": "nearest_rank"
+        },
+        "relevant_hits_at_5": 9,
+        "relevant_sections": 17
+      }
+    }
+  }
+}
