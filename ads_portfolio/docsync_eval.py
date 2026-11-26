@@ -34,6 +34,7 @@ HUNK = re.compile(r"^@@.*?@@\s*(.*)$")
 DEFINITIONS = re.compile(r"\b(?:def|class)\s+([A-Za-z_][A-Za-z_0-9]*)")
 DIFF_BUDGET = 250
 K = 5
+REVIEW_BUDGETS = (1, 3, 5, 10)
 
 
 def tokens(text):
@@ -204,6 +205,9 @@ def measure(case, sections, encoder, embedding_cache, repeats):
 def aggregate(rows):
     return {
         "recall_at_5": recall_at_k(rows, K),
+        "recall_by_review_budget": {
+            str(budget): recall_at_k(rows, budget)["value"] for budget in REVIEW_BUDGETS
+        },
         "ndcg_at_10": float(np.mean([row["ndcg_at_10"] for row in rows])),
         "warm_query_ms": distribution([row["warm_query_ms"] for row in rows]),
         "relevant_hits_at_5": sum(row["top_5_relevant_hits"] for row in rows),
@@ -247,7 +251,7 @@ def run(dataset, out, embedder="lsa", cache_dir=None, repeats=7):
     out.mkdir(parents=True, exist_ok=True)
     (out / "docsync_metrics.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     with (out / "docsync_rankings.csv").open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(collected[0]))
+        writer = csv.DictWriter(stream, fieldnames=list(collected[0]), lineterminator="\n")
         writer.writeheader()
         for row in collected:
             writer.writerow({key: json.dumps(value) if isinstance(value, list) else value

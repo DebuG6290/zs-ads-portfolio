@@ -1,0 +1,69 @@
+scope,horizon,series,label,scope_model,series_model,series_validation_months,series_validation_wape,chosen_model,selection_level,first_test_cutoff
+England,1,0601023AB,Liraglutide,last_available,last_available,6.00000000,0.17933976,last_available,series,2025-07
+England,1,0601023AG,Dapagliflozin,last_available,last_available,6.00000000,0.06440372,last_available,series,2025-07
+England,1,0601023AW,Semaglutide,last_available,last_available,6.00000000,0.05205284,last_available,series,2025-07
+England,1,0601023AZ,Tirzepatide,last_available,,,,last_available,scope_fallback,2025-07
+England,3,0601023AB,Liraglutide,lightgbm,last_available,6.00000000,0.37444362,last_available,series,2025-05
+England,3,0601023AG,Dapagliflozin,lightgbm,lightgbm,6.00000000,0.05839320,lightgbm,series,2025-05
+England,3,0601023AW,Semaglutide,lightgbm,last_available,6.00000000,0.05405596,last_available,series,2025-05
+England,3,0601023AZ,Tirzepatide,lightgbm,,,,lightgbm,scope_fallback,2025-05
+Stable ICB GLP-1 class,1,QE1,NHS Lancashire and South Cumbria Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.11470642,damped_holt_winters,series,2025-07
+Stable ICB GLP-1 class,1,QF7,NHS South Yorkshire Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.07588950,damped_holt_winters,series,2025-07
+Stable ICB GLP-1 class,1,QGH,NHS Herefordshire and Worcestershire Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.10984070,damped_holt_winters,series,2025-07
+Stable ICB GLP-1 class,1,QHL,NHS Birmingham and Solihull Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.09085746,damped_holt_winters,series,2025-07
+Stable ICB GLP-1 class,1,QHM,NHS North East and North Cumbria Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.08132286,damped_holt_winters,series,2025-07
+Stable ICB GLP-1 class,1,QJ2,NHS Derby and Derbyshire Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.08540749,damped_holt_winters,series,2025-07
+Stable ICB GLP-1 class,1,QJK,NHS Devon Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.09574628,damped_holt_winters,series,2025-07
+Stable ICB GLP-1 class,1,QJM,NHS Lincolnshire Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.12103517,damped_holt_winters,series,2025-07
+Stable ICB GLP-1 class,1,QK1,"NHS Leicester, Leicestershire and Rutland Integrated Care Board",damped_holt_winters,damped_holt_winters,6.00000000,0.10164940,damped_holt_winters,series,2025-07
+Stable ICB GLP-1 class,1,QKK,NHS South East London Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.09873804,damped_holt_winters,series,2025-07
+Stable ICB GLP-1 class,1,QKS,NHS Kent and Medway Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.09628781,damped_holt_winters,series,2025-07
+Stable ICB GLP-1 class,1,QMF,NHS North East London Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.11759623,damped_holt_winters,series,2025-07
+Stable ICB GLP-1 class,1,QNC,NHS Staffordshire and Stoke-on-trent Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.08541091,damped_holt_winters,series,2025-07
+Stable ICB GLP-1 class,1,QOC,"NHS Shropshire, Telford and Wrekin Integrated Care Board",damped_holt_winters,damped_holt_winters,6.00000000,0.09711186,damped_holt_winters,series,2025-07
+Stable ICB GLP-1 class,1,QOP,NHS Greater Manchester Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.10849200,damped_holt_winters,series,2025-07
+Stable ICB GLP-1 class,1,QOQ,NHS Humber and North Yorkshire Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.07490431,damped_holt_winters,series,2025-07
+Stable ICB GLP-1 class,1,QOX,"NHS Bath and North East Somerset, Swindon and Wiltshire Integrated Care Board",damped_holt_winters,damped_holt_winters,6.00000000,0.10437018,damped_holt_winters,series,2025-07
+Stable ICB GLP-1 class,1,QPM,NHS Northamptonshire Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.10097449,damped_holt_winters,series,2025-07
+Stable ICB GLP-1 class,1,QR1,NHS Gloucestershire Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.09129444,damped_holt_winters,series,2025-07
+Stable ICB GLP-1 class,1,QRL,NHS Hampshire and Isle of Wight Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.07536088,damped_holt_winters,series,2025-07
+Stable ICB GLP-1 class,1,QSL,NHS Somerset Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.09305807,damped_holt_winters,series,2025-07
+Stable ICB GLP-1 class,1,QT1,NHS Nottingham and Nottinghamshire Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.07663685,damped_holt_winters,series,2025-07
+Stable ICB GLP-1 class,1,QT6,NHS Cornwall and the Isles of Scilly Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.06623175,damped_holt_winters,series,2025-07
+Stable ICB GLP-1 class,1,QUA,NHS Black Country Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.09321893,damped_holt_winters,series,2025-07
+Stable ICB GLP-1 class,1,QUY,"NHS Bristol, North Somerset and South Gloucestershire Integrated Care Board",damped_holt_winters,damped_holt_winters,6.00000000,0.06270951,damped_holt_winters,series,2025-07
+Stable ICB GLP-1 class,1,QVV,NHS Dorset Integrated Care Board,damped_holt_winters,last_available,6.00000000,0.09706546,last_available,series,2025-07
+Stable ICB GLP-1 class,1,QWE,NHS South West London Integrated Care Board,damped_holt_winters,lightgbm,6.00000000,0.12067559,lightgbm,series,2025-07
+Stable ICB GLP-1 class,1,QWO,NHS West Yorkshire Integrated Care Board,damped_holt_winters,lightgbm,6.00000000,0.13273828,lightgbm,series,2025-07
+Stable ICB GLP-1 class,1,QWU,NHS Coventry and Warwickshire Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.07633957,damped_holt_winters,series,2025-07
+Stable ICB GLP-1 class,1,QYG,NHS Cheshire and Merseyside Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.12161844,damped_holt_winters,series,2025-07
+Stable ICB GLP-1 class,3,QE1,NHS Lancashire and South Cumbria Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.18309824,damped_holt_winters,series,2025-05
+Stable ICB GLP-1 class,3,QF7,NHS South Yorkshire Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.14127440,damped_holt_winters,series,2025-05
+Stable ICB GLP-1 class,3,QGH,NHS Herefordshire and Worcestershire Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.19873034,damped_holt_winters,series,2025-05
+Stable ICB GLP-1 class,3,QHL,NHS Birmingham and Solihull Integrated Care Board,damped_holt_winters,last_available,6.00000000,0.17141870,last_available,series,2025-05
+Stable ICB GLP-1 class,3,QHM,NHS North East and North Cumbria Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.13557414,damped_holt_winters,series,2025-05
+Stable ICB GLP-1 class,3,QJ2,NHS Derby and Derbyshire Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.12410603,damped_holt_winters,series,2025-05
+Stable ICB GLP-1 class,3,QJK,NHS Devon Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.14088345,damped_holt_winters,series,2025-05
+Stable ICB GLP-1 class,3,QJM,NHS Lincolnshire Integrated Care Board,damped_holt_winters,last_available,6.00000000,0.20627451,last_available,series,2025-05
+Stable ICB GLP-1 class,3,QK1,"NHS Leicester, Leicestershire and Rutland Integrated Care Board",damped_holt_winters,damped_holt_winters,6.00000000,0.18625070,damped_holt_winters,series,2025-05
+Stable ICB GLP-1 class,3,QKK,NHS South East London Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.11562838,damped_holt_winters,series,2025-05
+Stable ICB GLP-1 class,3,QKS,NHS Kent and Medway Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.12530605,damped_holt_winters,series,2025-05
+Stable ICB GLP-1 class,3,QMF,NHS North East London Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.11076787,damped_holt_winters,series,2025-05
+Stable ICB GLP-1 class,3,QNC,NHS Staffordshire and Stoke-on-trent Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.13631421,damped_holt_winters,series,2025-05
+Stable ICB GLP-1 class,3,QOC,"NHS Shropshire, Telford and Wrekin Integrated Care Board",damped_holt_winters,damped_holt_winters,6.00000000,0.13735737,damped_holt_winters,series,2025-05
+Stable ICB GLP-1 class,3,QOP,NHS Greater Manchester Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.12614182,damped_holt_winters,series,2025-05
+Stable ICB GLP-1 class,3,QOQ,NHS Humber and North Yorkshire Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.10221511,damped_holt_winters,series,2025-05
+Stable ICB GLP-1 class,3,QOX,"NHS Bath and North East Somerset, Swindon and Wiltshire Integrated Care Board",damped_holt_winters,damped_holt_winters,6.00000000,0.15588212,damped_holt_winters,series,2025-05
+Stable ICB GLP-1 class,3,QPM,NHS Northamptonshire Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.15115260,damped_holt_winters,series,2025-05
+Stable ICB GLP-1 class,3,QR1,NHS Gloucestershire Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.14389286,damped_holt_winters,series,2025-05
+Stable ICB GLP-1 class,3,QRL,NHS Hampshire and Isle of Wight Integrated Care Board,damped_holt_winters,lightgbm,6.00000000,0.18730834,lightgbm,series,2025-05
+Stable ICB GLP-1 class,3,QSL,NHS Somerset Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.12129274,damped_holt_winters,series,2025-05
+Stable ICB GLP-1 class,3,QT1,NHS Nottingham and Nottinghamshire Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.10202164,damped_holt_winters,series,2025-05
+Stable ICB GLP-1 class,3,QT6,NHS Cornwall and the Isles of Scilly Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.16008989,damped_holt_winters,series,2025-05
+Stable ICB GLP-1 class,3,QUA,NHS Black Country Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.11111839,damped_holt_winters,series,2025-05
+Stable ICB GLP-1 class,3,QUY,"NHS Bristol, North Somerset and South Gloucestershire Integrated Care Board",damped_holt_winters,damped_holt_winters,6.00000000,0.07457739,damped_holt_winters,series,2025-05
+Stable ICB GLP-1 class,3,QVV,NHS Dorset Integrated Care Board,damped_holt_winters,last_available,6.00000000,0.10599666,last_available,series,2025-05
+Stable ICB GLP-1 class,3,QWE,NHS South West London Integrated Care Board,damped_holt_winters,lightgbm,6.00000000,0.09998646,lightgbm,series,2025-05
+Stable ICB GLP-1 class,3,QWO,NHS West Yorkshire Integrated Care Board,damped_holt_winters,lightgbm,6.00000000,0.11079271,lightgbm,series,2025-05
+Stable ICB GLP-1 class,3,QWU,NHS Coventry and Warwickshire Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.16048354,damped_holt_winters,series,2025-05
+Stable ICB GLP-1 class,3,QYG,NHS Cheshire and Merseyside Integrated Care Board,damped_holt_winters,damped_holt_winters,6.00000000,0.12387557,damped_holt_winters,series,2025-05

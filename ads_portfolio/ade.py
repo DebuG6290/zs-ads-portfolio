@@ -13,8 +13,8 @@ from pathlib import Path
 from urllib.request import urlopen
 
 import numpy as np
-from sklearn.base import clone
-from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.base import BaseEstimator, TransformerMixin
+from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, precision_recall_curve
 from sklearn.model_selection import StratifiedGroupKFold
@@ -31,6 +31,7 @@ CORPUS = (
     ("ADE-NEG.txt", "3e5c4756443667b2d9d233d284558673c9d9597f"),
     ("DRUG-AE.rel", "012c897439e25d92dde23b636d49a9d1bc284642"),
 )
+TRIAGE_MODELS = ("word_char_tfidf_svm", "word_char_nb_svm")
 
 
 @dataclass(frozen=True)
@@ -54,7 +55,7 @@ def read_corpus(data_dir: Path | None) -> Samples:
             raise ValueError(f"{filename} does not match the pinned ADE Corpus V2 snapshot")
         for line in data.decode("utf-8").splitlines():
             pmid, sentence = line.split("|")[:2] if label else line.split(" NEG ", 1)
-            sentence = " ".join(sentence.casefold().split())
+            sentence = normalize_text(sentence)
             if sentence:
                 annotations[(pmid, sentence)].add(label)
     rows = sorted(
@@ -67,6 +68,10 @@ def read_corpus(data_dir: Path | None) -> Samples:
         np.asarray(pmids), np.asarray(sentences), np.asarray(labels),
         group_documents(pmids, sentences),
     )
+
+
+def normalize_text(text: str) -> str:
+    return " ".join(text.casefold().split())
 
 
 def group_documents(pmids, sentences) -> np.ndarray:
@@ -115,6 +120,38 @@ def mixed_tfidf(max_features=None):
             max_features=max_features,
         )),
     ])
+
+
+class LogCountRatio(TransformerMixin, BaseEstimator):
+    """Weight binary n-gram features by their smoothed class log-count ratios."""
+
+    def fit(self, counts, labels):
+        labels = np.asarray(labels)
+        positive = 1 + np.asarray(counts[labels == 1].sum(axis=0)).ravel()
+        negative = 1 + np.asarray(counts[labels == 0].sum(axis=0)).ravel()
+        self.ratio_ = np.log(positive / positive.sum()) - np.log(negative / negative.sum())
+        return self
+
+    def transform(self, counts):
+        return counts.multiply(self.ratio_).tocsr()
+
+
+def make_triage_model(name):
+    if name == "word_char_tfidf_svm":
+        return make_pipeline(mixed_tfidf(), LinearSVC(
+            C=1, class_weight="balanced", random_state=SEED,
+        ))
+    if name == "word_char_nb_svm":
+        counts = FeatureUnion([
+            ("words", CountVectorizer(binary=True, ngram_range=(1, 2), min_df=2)),
+            ("characters", CountVectorizer(
+                binary=True, analyzer="char_wb", ngram_range=(3, 5), min_df=3,
+            )),
+        ])
+        return make_pipeline(counts, LogCountRatio(), LinearSVC(
+            C=0.25, class_weight="balanced", random_state=SEED,
+        ))
+    raise ValueError(f"Unknown triage model: {name}")
 
 
 def pick_threshold(labels, scores):
@@ -190,13 +227,14 @@ def run(data_dir, out, include_text=False, baseline_only=False):
     samples = read_corpus(data_dir)
     train, validation, test = split_data(samples)
     out.mkdir(parents=True, exist_ok=True)
-    svm = LinearSVC(C=1, class_weight="balanced", random_state=SEED)
     models = {
         "word_tfidf_lr": make_pipeline(word_tfidf(), LogisticRegression(
             C=1, class_weight="balanced", max_iter=500, random_state=SEED,
         )),
-        "word_tfidf_svm": make_pipeline(word_tfidf(), clone(svm)),
-        "word_char_tfidf_svm": make_pipeline(mixed_tfidf(), svm),
+        "word_tfidf_svm": make_pipeline(word_tfidf(), LinearSVC(
+            C=1, class_weight="balanced", random_state=SEED,
+        )),
+        **{name: make_triage_model(name) for name in TRIAGE_MODELS},
     }
     outputs = {}
     for name, model in models.items():
