@@ -8,6 +8,13 @@ Three projects on drug-safety text triage, prescription forecasting, and code-to
 | NHS prescription forecasting | **17.9% to 15.3% three-month WAPE** for four medicines using validation-based model choices | [Model assignments](results/forecast_policy_assignments.csv) · [Policy scorecard](results/forecast_policy_scorecard.csv) |
 | DocSync retrieval | **57.1% Recall@5 and 76.8% Recall@10** with BM25 on 14 real code changes | [HTTPX replay](examples/docsync_httpx_review.csv) · [Rankings](results/docsync_rankings.csv) |
 
+## Illustrated project guides
+
+| Project | Read on GitHub | Printable edition |
+|---|---|---|
+| Finding possible medicine side effects in published reports | [Start with the safety analyst’s day](docs/medicine-safety-triage.md) | [12-page PDF](docs/medicine-safety-triage.pdf) |
+| Forecasting NHS prescription volumes | [Start with the planner’s decision](docs/prescription-volume-forecasting.md) | [13-page PDF](docs/prescription-volume-forecasting.pdf) |
+
 ## 1. Adverse-event literature triage
 
 Use a ranked queue to prioritize which published case-report sentences an analyst reviews. ADE Corpus V2 provided **20,960 deduplicated article–sentence pairs**. The split keeps each article and identical normalized sentences together. The holdout has **4,193 sentences from 586 articles**, including 857 positives.
