@@ -33,7 +33,7 @@ The **grain** is what one row represents. Here it’s **one normalised sentence 
 
 **Normalise** by case-folding and collapsing repeated spaces. **Deduplicate** on the article plus normalised sentence. If two effect annotations refer to the last example, it is still one model row. The project drops keys whose source labels disagree. It retains rows from two different articles even when their text matches, then links those articles for splitting.
 
-The actual raw files contained **23,516 records**. After combining relations and negative rows at the intended grain, there were **20,960 article–sentence pairs** from **2,972 articles**. There were **4,272** positives. Those four counts refer to different things. [Pinned program](../../ads_portfolio/ade.py) · [Measured counts](../../results/ade_metrics.json)
+The actual raw files contained **23,516 records**. After combining relations and negative rows at the intended grain, there were **20,960 article–sentence pairs** from **2,972 articles**. There were **4,272** positives. Those four counts refer to different things. [Pinned program](../../projects/adverse_event_triage/benchmark.py) · [Measured counts](../../results/ade_metrics.json)
 
 ## 3. Give it a fair exam
 

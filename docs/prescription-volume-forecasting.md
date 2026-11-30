@@ -55,7 +55,7 @@ It is May and a planning analyst is preparing an August demand review. A spreads
 
 **What checks were performed?** The main file has 2,365 rows and spans January 2021 to September 2026. The loader checks its counts for missing or negative values, checks the expected national chemical codes and rejects duplicate medicine-month or identified board-month observations. For 53 overlapping months, the full source’s regional total matched the sum for the three national medicines.
 
-**Why only 30 boards?** The source contains 48 distinct nonmissing board codes over time. The regional benchmark retains the 30 with a continuous monthly record from May 2022 through September 2026. Otherwise a board-code change could look like a sudden change in demand. The 30 selected boards form a subset. Reconciliation used *all* released regional rows before this filter. [Loading and validation logic](../ads_portfolio/forecast.py) · [Saved data checks](../results/forecast_metrics.json)
+**Why only 30 boards?** The source contains 48 distinct nonmissing board codes over time. The regional benchmark retains the 30 with a continuous monthly record from May 2022 through September 2026. Otherwise a board-code change could look like a sudden change in demand. The 30 selected boards form a subset. Reconciliation used *all* released regional rows before this filter. [Loading and validation logic](../projects/nhs_prescription_forecasting/backtest.py) · [Saved data checks](../results/forecast_metrics.json)
 
 <a id="calendar"></a>
 ## 3. The calendar is part of the model
@@ -81,7 +81,7 @@ flowchart TD
 
 **The calendar used for evaluation.** December 2024 through May 2025 supplied six validation target months for selecting methods. October 2025 through September 2026 supplied twelve final test target months. For the first three-month test target, October 2025, the decision month was July and the cutoff was May 2025. When testing later target months, newly available observations could legitimately enter model fitting. The model-selection rule remained frozen.
 
-**Assumption to remember.** The experiment applies the same release delay to every month of a fixed archived snapshot. It reconstructs a plausible decision calendar. Verifying precisely what a planner saw on a particular day would require dated historical releases and revision records. [Date and eligibility rules](../ads_portfolio/forecast.py) · [Availability guard](../ads_portfolio/forecast_policy.py)
+**Assumption to remember.** The experiment applies the same release delay to every month of a fixed archived snapshot. It reconstructs a plausible decision calendar. Verifying precisely what a planner saw on a particular day would require dated historical releases and revision records. [Date and eligibility rules](../projects/nhs_prescription_forecasting/backtest.py) · [Availability guard](../projects/nhs_prescription_forecasting/policy.py)
 
 <a id="models"></a>
 ## 4. Four ways to make a forecast
@@ -97,7 +97,7 @@ flowchart TD
 
 **Why predict change?** A medicine dispensing 1,000 items and another dispensing 100,000 can both grow by 10%. The implementation learns change on a log scale relative to the most recent published count. In an illustrative example, a last count of 1,000 and a predicted log change of +0.10 give `(1,000 + 1) × exp(0.10) − 1`, about **1,105 items**. The added one lets the formula work at zero.
 
-**What the statistical model actually does.** The project implements its own log-count Holt–Winters filter. With at least 24 observations it includes a yearly seasonal component. With shorter eligible histories it uses level and damped trend. SciPy fits the parameters by minimising past squared residuals within bounds. [All four implementations](../ads_portfolio/forecast.py)
+**What the statistical model actually does.** The project implements its own log-count Holt–Winters filter. With at least 24 observations it includes a yearly seasonal component. With shorter eligible histories it uses level and damped trend. SciPy fits the parameters by minimising past squared residuals within bounds. [All four implementations](../projects/nhs_prescription_forecasting/backtest.py)
 
 <a id="train"></a>
 ## 5. How LightGBM was trained
@@ -116,7 +116,7 @@ flowchart TD
 
 **Why pool histories?** One medicine provides relatively few monthly examples. The model learns from multiple national medicines together, or from multiple board histories together. It builds separate fits for each scope, horizon and evaluated target date. Medicine and board identifiers are used to group records. The ten numeric inputs come from the series’ observed behaviour and the calendar.
 
-**Technical settings.** The training answer is `log(1 + target) − log(1 + last_known)`. The fitted regressor uses 100 trees, maximum depth 3, up to 7 leaves, at least 12 observations per leaf, learning rate 0.04, L2 regularisation 1 and random seed 42. The predicted log level is bounded to [0, 20] and converted back to item units. The saved forecasts can be fractional because they are estimates of volume. [Feature and training code](../ads_portfolio/forecast.py) · [Row-level predictions](../results/forecast_predictions.csv)
+**Technical settings.** The training answer is `log(1 + target) − log(1 + last_known)`. The fitted regressor uses 100 trees, maximum depth 3, up to 7 leaves, at least 12 observations per leaf, learning rate 0.04, L2 regularisation 1 and random seed 42. The predicted log level is bounded to [0, 20] and converted back to item units. The saved forecasts can be fractional because they are estimates of volume. [Feature and training code](../projects/nhs_prescription_forecasting/backtest.py) · [Row-level predictions](../results/forecast_predictions.csv)
 
 <a id="policy"></a>
 ## 6. How we chose a method for each series
@@ -143,7 +143,7 @@ flowchart TD
 | Dapagliflozin | LightGBM | Best individual validation WAPE over six months |
 | Tirzepatide | LightGBM | Insufficient individual validation history, so the national fallback applied |
 
-For the one-month horizon all four national series received the last-available method, including the fallback. A choice made before October 2025 can lose during the following year. That is precisely what the held-out period tests. [Recorded assignments](../results/forecast_policy_assignments.csv) · [Selection code](../ads_portfolio/forecast_policy.py)
+For the one-month horizon all four national series received the last-available method, including the fallback. A choice made before October 2025 can lose during the following year. That is precisely what the held-out period tests. [Recorded assignments](../results/forecast_policy_assignments.csv) · [Selection code](../projects/nhs_prescription_forecasting/policy.py)
 
 <a id="scores"></a>
 ## 7. What the scorecard means
@@ -222,7 +222,7 @@ python -m ads_portfolio.forecast_policy --predictions outputs/forecast/forecast_
 | `forecast_policy_assignments.csv` | Which model each series received and whether the fallback was used. |
 | `forecast_policy_scorecard.csv` and `forecast_policy_by_series.csv` | Pooled and per-series performance from each selection rule. |
 
-**Quick verification.** Find `England,3,series_validation_winner` in the policy scorecard. Expect 48 examples, 18,844,369 actual items and WAPE about `0.15307781`. In the stable regional three-month row, expect 360 examples and about `0.22405019` for that same policy. If the national result covers three medicines, check the supplement argument. If reproducing on another release, check the calendar, scope and snapshot fingerprints before comparing numbers. [Base script](../ads_portfolio/forecast.py) · [Policy script](../ads_portfolio/forecast_policy.py) · [Saved example output](../results/forecast_policy_scorecard.csv)
+**Quick verification.** Find `England,3,series_validation_winner` in the policy scorecard. Expect 48 examples, 18,844,369 actual items and WAPE about `0.15307781`. In the stable regional three-month row, expect 360 examples and about `0.22405019` for that same policy. If the national result covers three medicines, check the supplement argument. If reproducing on another release, check the calendar, scope and snapshot fingerprints before comparing numbers. [Base script](../projects/nhs_prescription_forecasting/backtest.py) · [Policy script](../projects/nhs_prescription_forecasting/policy.py) · [Saved example output](../results/forecast_policy_scorecard.csv)
 
 <a id="tools"></a>
 ## 11. Tools and sources
@@ -236,7 +236,7 @@ python -m ads_portfolio.forecast_policy --predictions outputs/forecast/forecast_
 | SciPy 1.17.0 | A scientific-computing library | Its bounded optimiser fits the custom damped Holt–Winters parameters. |
 | Git, GitHub, `unittest` | Version control, project hosting and Python’s test framework | Keep evidence inspectable and test the date cutoff, reconciliation, selection and timing guards. |
 
-**Where to look in the code.** Follow `load_series`, `observed_history`, `features`, `build_examples` and `evaluate_horizon` to see what each forecast knew. Then follow `split_predictions`, `choose_models` and `evaluate` for the choice of model. [Forecast code](../ads_portfolio/forecast.py) · [Policy code](../ads_portfolio/forecast_policy.py) · [Data and cutoff tests](../tests/test_benchmark_guards.py) · [Policy tests](../tests/test_portfolio_workflows.py) · [Pinned packages](../requirements.txt)
+**Where to look in the code.** Follow `load_series`, `observed_history`, `features`, `build_examples` and `evaluate_horizon` to see what each forecast knew. Then follow `split_predictions`, `choose_models` and `evaluate` for the choice of model. [Forecast code](../projects/nhs_prescription_forecasting/backtest.py) · [Policy code](../projects/nhs_prescription_forecasting/policy.py) · [Data and cutoff tests](../tests/test_benchmark_guards.py) · [Policy tests](../tests/test_portfolio_workflows.py) · [Pinned packages](../requirements.txt)
 
 ### Read the original sources
 

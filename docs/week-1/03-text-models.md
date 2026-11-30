@@ -35,7 +35,7 @@ The vector for A before normalising is [1.288, 0, 0, 1, 1]. Its length is sqrt(1
 - **Fit:** learn vocabulary and document frequencies from train. The classifier then learns weights and intercept from the features and labels.
 - **Transform:** turn validation, test or new text into the same feature columns. If “fever” was never a fitted word, a test sentence does not create a new column. A known character fragment can still contribute.
 - **Scale:** store the values and positions of nonzero features. At 100,000 rows and 50,000 features, a dense array of four-byte numbers would need 20 GB before overhead. At 120 nonzeros per row, sparse storage needs about 12 million values, plus indices and row pointers.
-- **Portfolio settings:** word unigrams and bigrams with minimum DF 2, and padded within-word character lengths 3–5 with minimum DF 3. Both use sublinear TF of 1 + ln(count) for nonzero counts and separate L2 normalisation before concatenation. [Implementation](../../ads_portfolio/ade.py)
+- **Portfolio settings:** word unigrams and bigrams with minimum DF 2, and padded within-word character lengths 3–5 with minimum DF 3. Both use sublinear TF of 1 + ln(count) for nonzero counts and separate L2 normalisation before concatenation. [Implementation](../../projects/adverse_event_triage/benchmark.py)
 
 ## 3. Learn a linear SVM
 
