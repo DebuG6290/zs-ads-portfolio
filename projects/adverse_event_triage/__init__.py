@@ -1,1 +1,0 @@
-"""Adverse-event literature triage."""

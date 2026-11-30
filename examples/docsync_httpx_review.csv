@@ -1,6 +1,0 @@
-rank,section_id,file,heading,start_line,end_line,bm25_score
-1,docs/quickstart.md::response-status-codes,docs/quickstart.md,Response Status Codes,260,296,26.283372320811495
-2,docs/quickstart.md::exceptions,docs/quickstart.md,Exceptions,483,535,24.1257881133839
-3,docs/advanced.md::event-hooks,docs/advanced.md,Event Hooks,306,373,13.595257988808163
-4,docs/api.md::response,docs/api.md,`Response`,51,89,11.942792954917548
-5,docs/async.md::calling-into-python-web-apps,docs/async.md,Calling into Python Web Apps,192,239,11.072624247809054

@@ -1,0 +1,724 @@
+{
+  "settings": {
+    "warmup": 8,
+    "scoredWeeks": 64,
+    "trainingEpisodes": 6000,
+    "trainingSeed": 20000,
+    "validationEpisodesPerRegime": 36,
+    "validationSeed": 40000,
+    "testEpisodesPerRegime": 60,
+    "testSeed": 60000,
+    "stressEpisodes": 60,
+    "stressSeed": 80000,
+    "explorationSeed": 42,
+    "bootstrapSeed": 90501,
+    "bootstrapResamples": 2000
+  },
+  "simulator": {
+    "lead_weeks": 2,
+    "actions": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48
+    ],
+    "costs": {
+      "holding": 1,
+      "lostDemand": 9,
+      "order": 6
+    },
+    "smoothing": 0.25,
+    "initial_state": {
+      "onHand": 36,
+      "nextArrival": 16,
+      "demandEstimate": 18
+    }
+  },
+  "selected": [
+    {
+      "label": "fixed_target",
+      "parameters": {
+        "target": 76
+      },
+      "validation": {
+        "episodes": 108,
+        "scored_weeks": 6912,
+        "cost_per_week": 33.74074074074074,
+        "fill_rate": 0.9536045221995635,
+        "stockout_week_rate": 0.15625,
+        "end_stock_per_week": 19.35966435185185,
+        "orders_per_week": 0.9897280092592593
+      }
+    },
+    {
+      "label": "adaptive_target",
+      "parameters": {
+        "cover": 2.5,
+        "buffer": 24
+      },
+      "validation": {
+        "episodes": 108,
+        "scored_weeks": 6912,
+        "cost_per_week": 27.25390625,
+        "fill_rate": 0.963822403491825,
+        "stockout_week_rate": 0.11197916666666667,
+        "end_stock_per_week": 14.99435763888889,
+        "orders_per_week": 0.9460358796296297
+      }
+    },
+    {
+      "label": "tabular_q",
+      "parameters": {
+        "alpha": 0.08,
+        "gamma": 0.9,
+        "minimumVisits": 35,
+        "learnedStates": 933
+      },
+      "validation": {
+        "episodes": 108,
+        "scored_weeks": 6912,
+        "cost_per_week": 39.40784143518518,
+        "fill_rate": 0.9330828950663661,
+        "stockout_week_rate": 0.140625,
+        "end_stock_per_week": 22.81148726851852,
+        "orders_per_week": 0.7365451388888888
+      }
+    }
+  ],
+  "validation_grid": [
+    {
+      "label": "fixed_target",
+      "parameters": {
+        "target": 52
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 46.3872974537037,
+      "fill_rate": 0.8062466459160674,
+      "stockout_week_rate": 0.45500578703703703,
+      "end_stock_per_week": 5.184172453703703,
+      "orders_per_week": 0.9908854166666666
+    },
+    {
+      "label": "fixed_target",
+      "parameters": {
+        "target": 60
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 38.04976851851852,
+      "fill_rate": 0.8718400057243032,
+      "stockout_week_rate": 0.328125,
+      "end_stock_per_week": 8.788049768518519,
+      "orders_per_week": 0.9900173611111112
+    },
+    {
+      "label": "fixed_target",
+      "parameters": {
+        "target": 68
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 34.1216724537037,
+      "fill_rate": 0.9197595792637115,
+      "stockout_week_rate": 0.23061342592592593,
+      "end_stock_per_week": 13.58347800925926,
+      "orders_per_week": 0.9894386574074074
+    },
+    {
+      "label": "fixed_target",
+      "parameters": {
+        "target": 76
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 33.74074074074074,
+      "fill_rate": 0.9536045221995635,
+      "stockout_week_rate": 0.15625,
+      "end_stock_per_week": 19.35966435185185,
+      "orders_per_week": 0.9897280092592593
+    },
+    {
+      "label": "fixed_target",
+      "parameters": {
+        "target": 84
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 35.7505787037037,
+      "fill_rate": 0.9774748667310651,
+      "stockout_week_rate": 0.08666087962962964,
+      "end_stock_per_week": 25.71238425925926,
+      "orders_per_week": 0.9898726851851852
+    },
+    {
+      "label": "fixed_target",
+      "parameters": {
+        "target": 92
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 40.02488425925926,
+      "fill_rate": 0.9923008121355229,
+      "stockout_week_rate": 0.03877314814814815,
+      "end_stock_per_week": 32.682870370370374,
+      "orders_per_week": 0.9901620370370371
+    },
+    {
+      "label": "fixed_target",
+      "parameters": {
+        "target": 100
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 46.43952546296296,
+      "fill_rate": 0.9985760795678151,
+      "stockout_week_rate": 0.008391203703703705,
+      "end_stock_per_week": 40.239438657407405,
+      "orders_per_week": 0.9901620370370371
+    },
+    {
+      "label": "adaptive_target",
+      "parameters": {
+        "cover": 2.5,
+        "buffer": 0
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 51.901186342592595,
+      "fill_rate": 0.7627419412543379,
+      "stockout_week_rate": 0.5496238425925926,
+      "end_stock_per_week": 3.239728009259259,
+      "orders_per_week": 0.9144965277777778
+    },
+    {
+      "label": "adaptive_target",
+      "parameters": {
+        "cover": 2.5,
+        "buffer": 6
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 41.411313657407405,
+      "fill_rate": 0.8305463131909413,
+      "stockout_week_rate": 0.43214699074074076,
+      "end_stock_per_week": 5.004195601851852,
+      "orders_per_week": 0.9285300925925926
+    },
+    {
+      "label": "adaptive_target",
+      "parameters": {
+        "cover": 2.5,
+        "buffer": 12
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 33.03356481481482,
+      "fill_rate": 0.8903724374798755,
+      "stockout_week_rate": 0.31177662037037035,
+      "end_stock_per_week": 7.430700231481482,
+      "orders_per_week": 0.9422743055555556
+    },
+    {
+      "label": "adaptive_target",
+      "parameters": {
+        "cover": 2.5,
+        "buffer": 18
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 28.34027777777778,
+      "fill_rate": 0.9345569031519445,
+      "stockout_week_rate": 0.19675925925925927,
+      "end_stock_per_week": 10.784722222222221,
+      "orders_per_week": 0.9411168981481481
+    },
+    {
+      "label": "adaptive_target",
+      "parameters": {
+        "cover": 2.5,
+        "buffer": 24
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 27.25390625,
+      "fill_rate": 0.963822403491825,
+      "stockout_week_rate": 0.11197916666666667,
+      "end_stock_per_week": 14.99435763888889,
+      "orders_per_week": 0.9460358796296297
+    },
+    {
+      "label": "adaptive_target",
+      "parameters": {
+        "cover": 3,
+        "buffer": 0
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 36.07899305555556,
+      "fill_rate": 0.8685055990841115,
+      "stockout_week_rate": 0.35228587962962965,
+      "end_stock_per_week": 6.648871527777778,
+      "orders_per_week": 0.9169560185185185
+    },
+    {
+      "label": "adaptive_target",
+      "parameters": {
+        "cover": 3,
+        "buffer": 6
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 29.99565972222222,
+      "fill_rate": 0.9186576508890558,
+      "stockout_week_rate": 0.2316261574074074,
+      "end_stock_per_week": 9.625868055555555,
+      "orders_per_week": 0.9279513888888888
+    },
+    {
+      "label": "adaptive_target",
+      "parameters": {
+        "cover": 3,
+        "buffer": 12
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 27.84100115740741,
+      "fill_rate": 0.9524668169296269,
+      "stockout_week_rate": 0.13802083333333334,
+      "end_stock_per_week": 13.613136574074074,
+      "orders_per_week": 0.9296875
+    },
+    {
+      "label": "adaptive_target",
+      "parameters": {
+        "cover": 3,
+        "buffer": 18
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 28.77690972222222,
+      "fill_rate": 0.9729240456513184,
+      "stockout_week_rate": 0.07913773148148148,
+      "end_stock_per_week": 18.276041666666668,
+      "orders_per_week": 0.9289641203703703
+    },
+    {
+      "label": "adaptive_target",
+      "parameters": {
+        "cover": 3,
+        "buffer": 24
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 31.97945601851852,
+      "fill_rate": 0.9847089549568888,
+      "stockout_week_rate": 0.045717592592592594,
+      "end_stock_per_week": 23.59100115740741,
+      "orders_per_week": 0.9343171296296297
+    },
+    {
+      "label": "adaptive_target",
+      "parameters": {
+        "cover": 3.5,
+        "buffer": 0
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 29.64626736111111,
+      "fill_rate": 0.9357303853171621,
+      "stockout_week_rate": 0.17766203703703703,
+      "end_stock_per_week": 12.460503472222221,
+      "orders_per_week": 0.9150752314814815
+    },
+    {
+      "label": "adaptive_target",
+      "parameters": {
+        "cover": 3.5,
+        "buffer": 6
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 29.441261574074073,
+      "fill_rate": 0.9610818933132983,
+      "stockout_week_rate": 0.10387731481481481,
+      "end_stock_per_week": 16.85836226851852,
+      "orders_per_week": 0.9168113425925926
+    },
+    {
+      "label": "adaptive_target",
+      "parameters": {
+        "cover": 3.5,
+        "buffer": 12
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 31.625,
+      "fill_rate": 0.9773031376337161,
+      "stockout_week_rate": 0.06148726851851852,
+      "end_stock_per_week": 21.991319444444443,
+      "orders_per_week": 0.9172453703703703
+    },
+    {
+      "label": "adaptive_target",
+      "parameters": {
+        "cover": 3.5,
+        "buffer": 18
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 35.38179976851852,
+      "fill_rate": 0.9866051304067833,
+      "stockout_week_rate": 0.037905092592592594,
+      "end_stock_per_week": 27.433015046296298,
+      "orders_per_week": 0.9185474537037037
+    },
+    {
+      "label": "adaptive_target",
+      "parameters": {
+        "cover": 3.5,
+        "buffer": 24
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 39.721354166666664,
+      "fill_rate": 0.9929948839039748,
+      "stockout_week_rate": 0.021701388888888888,
+      "end_stock_per_week": 32.920572916666664,
+      "orders_per_week": 0.9210069444444444
+    },
+    {
+      "label": "tabular_q",
+      "parameters": {
+        "alpha": 0.03,
+        "gamma": 0.9,
+        "minimumVisits": 12,
+        "learnedStates": 929
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 53.16449652777778,
+      "fill_rate": 0.9475582268970699,
+      "stockout_week_rate": 0.10865162037037036,
+      "end_stock_per_week": 39.00347222222222,
+      "orders_per_week": 0.7696759259259259
+    },
+    {
+      "label": "tabular_q",
+      "parameters": {
+        "alpha": 0.03,
+        "gamma": 0.9,
+        "minimumVisits": 35,
+        "learnedStates": 929
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 50.870949074074076,
+      "fill_rate": 0.9485957568602197,
+      "stockout_week_rate": 0.10691550925925926,
+      "end_stock_per_week": 36.895254629629626,
+      "orders_per_week": 0.7702546296296297
+    },
+    {
+      "label": "tabular_q",
+      "parameters": {
+        "alpha": 0.03,
+        "gamma": 0.97,
+        "minimumVisits": 12,
+        "learnedStates": 929
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 52.53718171296296,
+      "fill_rate": 0.9511072949089479,
+      "stockout_week_rate": 0.11429398148148148,
+      "end_stock_per_week": 39.21730324074074,
+      "orders_per_week": 0.7371238425925926
+    },
+    {
+      "label": "tabular_q",
+      "parameters": {
+        "alpha": 0.03,
+        "gamma": 0.97,
+        "minimumVisits": 35,
+        "learnedStates": 929
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 49.830295138888886,
+      "fill_rate": 0.9449966011949483,
+      "stockout_week_rate": 0.12731481481481483,
+      "end_stock_per_week": 35.443576388888886,
+      "orders_per_week": 0.7296006944444444
+    },
+    {
+      "label": "tabular_q",
+      "parameters": {
+        "alpha": 0.08,
+        "gamma": 0.9,
+        "minimumVisits": 12,
+        "learnedStates": 933
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 41.52575231481482,
+      "fill_rate": 0.9381489034381596,
+      "stockout_week_rate": 0.1267361111111111,
+      "end_stock_per_week": 25.84519675925926,
+      "orders_per_week": 0.7375578703703703
+    },
+    {
+      "label": "tabular_q",
+      "parameters": {
+        "alpha": 0.08,
+        "gamma": 0.9,
+        "minimumVisits": 35,
+        "learnedStates": 933
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 39.40784143518518,
+      "fill_rate": 0.9330828950663661,
+      "stockout_week_rate": 0.140625,
+      "end_stock_per_week": 22.81148726851852,
+      "orders_per_week": 0.7365451388888888
+    },
+    {
+      "label": "tabular_q",
+      "parameters": {
+        "alpha": 0.08,
+        "gamma": 0.97,
+        "minimumVisits": 12,
+        "learnedStates": 930
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 50.41160300925926,
+      "fill_rate": 0.9598440127365747,
+      "stockout_week_rate": 0.08304398148148148,
+      "end_stock_per_week": 38.41941550925926,
+      "orders_per_week": 0.7808159722222222
+    },
+    {
+      "label": "tabular_q",
+      "parameters": {
+        "alpha": 0.08,
+        "gamma": 0.97,
+        "minimumVisits": 35,
+        "learnedStates": 930
+      },
+      "episodes": 108,
+      "scored_weeks": 6912,
+      "cost_per_week": 46.16840277777778,
+      "fill_rate": 0.9532181317305284,
+      "stockout_week_rate": 0.09968171296296297,
+      "end_stock_per_week": 32.98871527777778,
+      "orders_per_week": 0.7777777777777778
+    }
+  ],
+  "scorecards": [
+    {
+      "split": "test",
+      "regime": "pooled",
+      "policy": "fixed_target",
+      "episodes": 180,
+      "scored_weeks": 11520,
+      "cost_per_week": 33.574565972222224,
+      "fill_rate": 0.9556314140837271,
+      "stockout_week_rate": 0.14722222222222223,
+      "end_stock_per_week": 19.621701388888887,
+      "orders_per_week": 0.9901909722222222
+    },
+    {
+      "split": "test",
+      "regime": "steady",
+      "policy": "fixed_target",
+      "episodes": 60,
+      "scored_weeks": 3840,
+      "cost_per_week": 28.679166666666667,
+      "fill_rate": 0.9998114821850664,
+      "stockout_week_rate": 0.0010416666666666667,
+      "end_stock_per_week": 22.653385416666666,
+      "orders_per_week": 0.99921875
+    },
+    {
+      "split": "test",
+      "regime": "seasonal",
+      "policy": "fixed_target",
+      "episodes": 60,
+      "scored_weeks": 3840,
+      "cost_per_week": 32.025,
+      "fill_rate": 0.9828934295217936,
+      "stockout_week_rate": 0.06953125,
+      "end_stock_per_week": 23.3609375,
+      "orders_per_week": 0.9799479166666667
+    },
+    {
+      "split": "test",
+      "regime": "step_up",
+      "policy": "fixed_target",
+      "episodes": 60,
+      "scored_weeks": 3840,
+      "cost_per_week": 40.01953125,
+      "fill_rate": 0.9023574833380066,
+      "stockout_week_rate": 0.37109375,
+      "end_stock_per_week": 12.85078125,
+      "orders_per_week": 0.99140625
+    },
+    {
+      "split": "stress",
+      "regime": "surge_stress",
+      "policy": "fixed_target",
+      "episodes": 60,
+      "scored_weeks": 3840,
+      "cost_per_week": 43.52942708333333,
+      "fill_rate": 0.8811413395917611,
+      "stockout_week_rate": 0.26484375,
+      "end_stock_per_week": 10.470833333333333,
+      "orders_per_week": 0.99921875
+    },
+    {
+      "split": "test",
+      "regime": "pooled",
+      "policy": "adaptive_target",
+      "episodes": 180,
+      "scored_weeks": 11520,
+      "cost_per_week": 27.20607638888889,
+      "fill_rate": 0.964764723188481,
+      "stockout_week_rate": 0.10807291666666667,
+      "end_stock_per_week": 15.17951388888889,
+      "orders_per_week": 0.9440104166666666
+    },
+    {
+      "split": "test",
+      "regime": "steady",
+      "policy": "adaptive_target",
+      "episodes": 60,
+      "scored_weeks": 3840,
+      "cost_per_week": 21.95234375,
+      "fill_rate": 0.9954610710712162,
+      "stockout_week_rate": 0.02265625,
+      "end_stock_per_week": 15.34375,
+      "orders_per_week": 0.9791666666666666
+    },
+    {
+      "split": "test",
+      "regime": "seasonal",
+      "policy": "adaptive_target",
+      "episodes": 60,
+      "scored_weeks": 3840,
+      "cost_per_week": 33.268489583333334,
+      "fill_rate": 0.9400406065056806,
+      "stockout_week_rate": 0.16770833333333332,
+      "end_stock_per_week": 18.170052083333335,
+      "orders_per_week": 0.88984375
+    },
+    {
+      "split": "test",
+      "regime": "step_up",
+      "policy": "adaptive_target",
+      "episodes": 60,
+      "scored_weeks": 3840,
+      "cost_per_week": 26.397395833333334,
+      "fill_rate": 0.9604533787718655,
+      "stockout_week_rate": 0.13385416666666666,
+      "end_stock_per_week": 12.024739583333334,
+      "orders_per_week": 0.9630208333333333
+    },
+    {
+      "split": "stress",
+      "regime": "surge_stress",
+      "policy": "adaptive_target",
+      "episodes": 60,
+      "scored_weeks": 3840,
+      "cost_per_week": 43.7125,
+      "fill_rate": 0.9096439489855789,
+      "stockout_week_rate": 0.19713541666666667,
+      "end_stock_per_week": 17.415625,
+      "orders_per_week": 0.95390625
+    },
+    {
+      "split": "test",
+      "regime": "pooled",
+      "policy": "tabular_q",
+      "episodes": 180,
+      "scored_weeks": 11520,
+      "cost_per_week": 39.309809027777774,
+      "fill_rate": 0.9415096135541595,
+      "stockout_week_rate": 0.11996527777777778,
+      "end_stock_per_week": 24.347569444444446,
+      "orders_per_week": 0.7334201388888889
+    },
+    {
+      "split": "test",
+      "regime": "steady",
+      "policy": "tabular_q",
+      "episodes": 60,
+      "scored_weeks": 3840,
+      "cost_per_week": 26.152083333333334,
+      "fill_rate": 0.9790165170608622,
+      "stockout_week_rate": 0.05859375,
+      "end_stock_per_week": 18.224739583333335,
+      "orders_per_week": 0.7559895833333333
+    },
+    {
+      "split": "test",
+      "regime": "seasonal",
+      "policy": "tabular_q",
+      "episodes": 60,
+      "scored_weeks": 3840,
+      "cost_per_week": 49.690364583333334,
+      "fill_rate": 0.8990453151324032,
+      "stockout_week_rate": 0.184375,
+      "end_stock_per_week": 29.288020833333334,
+      "orders_per_week": 0.66171875
+    },
+    {
+      "split": "test",
+      "regime": "step_up",
+      "policy": "tabular_q",
+      "episodes": 60,
+      "scored_weeks": 3840,
+      "cost_per_week": 42.086979166666666,
+      "fill_rate": 0.9454198390958307,
+      "stockout_week_rate": 0.11692708333333333,
+      "end_stock_per_week": 25.529947916666668,
+      "orders_per_week": 0.7825520833333334
+    },
+    {
+      "split": "stress",
+      "regime": "surge_stress",
+      "policy": "tabular_q",
+      "episodes": 60,
+      "scored_weeks": 3840,
+      "cost_per_week": 54.755208333333336,
+      "fill_rate": 0.9383009603804465,
+      "stockout_week_rate": 0.11744791666666667,
+      "end_stock_per_week": 35.748958333333334,
+      "orders_per_week": 0.8263020833333333
+    }
+  ],
+  "paired_test": {
+    "reference": "adaptive_target",
+    "challenger": "tabular_q",
+    "mean_delta_cost_per_week": 12.10373263888889,
+    "percentile_95_interval": [
+      11.277604166666666,
+      12.961892361111111
+    ],
+    "resamples": 2000
+  },
+  "paired_stress": {
+    "reference": "adaptive_target",
+    "challenger": "tabular_q",
+    "mean_delta_cost_per_week": 11.042708333333334,
+    "percentile_95_interval": [
+      9.147395833333333,
+      12.919791666666667
+    ],
+    "resamples": 2000
+  }
+}

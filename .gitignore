@@ -1,7 +1,1 @@
-.venv/
-__pycache__/
-*.py[cod]
-.cache/
-private-data/
-results-bio/
 /outputs/
