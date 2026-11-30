@@ -2,7 +2,7 @@
 
 A beginner’s guide to drug-safety literature triage
 
-[Download the illustrated PDF](medicine-safety-triage.pdf)
+[Download the original portfolio edition](medicine-safety-triage.pdf?raw=true). The commands on this page use the standalone project layout.
 
 Imagine it is Monday morning and a safety analyst has a pile of medical articles to read. One author describes a rash after a medicine was started. Another describes a rash the patient already had. Both sentences contain the word *rash*. The analyst needs a way to find the passages worth opening first, while keeping the article available to check what actually happened.
 
@@ -88,7 +88,7 @@ flowchart TD
 | Validation | 4,190 | 592 | 853 | Choose model, score cutoff and neural checkpoint |
 | Test | 4,193 | 586 | 857 | Evaluate those frozen choices on held-out articles |
 
-**How it works in code.** `StratifiedGroupKFold` makes five groups of folds while trying to keep similar positive rates. A fixed seed of 42 makes the partition repeatable. The vocabulary and text frequencies are fitted only on training sentences. The test reflects one corpus and one grouped split. Other journals or different writing styles would require a fresh evaluation. [Splitter and overlap checks](../projects/adverse_event_triage/benchmark.py) · [Recorded partition counts](../results/ade_metrics.json)
+**How it works in code.** `StratifiedGroupKFold` makes five groups of folds while trying to keep similar positive rates. A fixed seed of 42 makes the partition repeatable. The vocabulary and text frequencies are fitted only on training sentences. The test reflects one corpus and one grouped split. Other journals or different writing styles would require a fresh evaluation. [Splitter and overlap checks](../adverse_event_triage/benchmark.py) · [Recorded partition counts](../results/ade_metrics.json)
 
 <a id="score"></a>
 ## 4. How a sentence becomes a score
@@ -104,7 +104,7 @@ Take the invented phrase **“rash after treatment.”** A computer needs numeri
 
 **TF-IDF in numbers.** The name means *term frequency–inverse document frequency*. Imagine 100 training sentences. A term seen in five earns a smoothed inverse-document-frequency weight of about 3.82. A term seen in 80 earns about 1.22. These are teaching values from `1 + ln((1 + 100)/(1 + document_frequency))`. The actual encoder also dampens repeated occurrences and normalises each word or character vector before combining the two.
 
-**How does the SVM learn?** Start with labelled examples. The model adjusts weights to put positives on one side of a boundary and negatives on the other, favouring a margin between the groups while allowing some errors. During training a mistake on the less common class gets more weight. The validation examples determine the operating cutoff. An SVM score such as +1.52 indicates which side of the learned boundary a sentence is on and how strongly the model ranks it. It has no percentage scale. [Feature extraction](https://scikit-learn.org/stable/modules/feature_extraction.html) · [LinearSVC](https://scikit-learn.org/stable/modules/generated/sklearn.svm.LinearSVC.html) · [Project implementation](../projects/adverse_event_triage/benchmark.py)
+**How does the SVM learn?** Start with labelled examples. The model adjusts weights to put positives on one side of a boundary and negatives on the other, favouring a margin between the groups while allowing some errors. During training a mistake on the less common class gets more weight. The validation examples determine the operating cutoff. An SVM score such as +1.52 indicates which side of the learned boundary a sentence is on and how strongly the model ranks it. It has no percentage scale. [Feature extraction](https://scikit-learn.org/stable/modules/feature_extraction.html) · [LinearSVC](https://scikit-learn.org/stable/modules/generated/sklearn.svm.LinearSVC.html) · [Project implementation](../adverse_event_triage/benchmark.py)
 
 <a id="models"></a>
 ## 5. Five models and two separate choices
@@ -124,7 +124,7 @@ All table values are from the test split. **Precision** asks how many flagged it
 
 **Decode the names.** In NB-SVM, NB means naïve Bayes. Its role here is to compare a clue’s frequency in the two classes before the SVM learns its weights. MLP means *multilayer perceptron*, a neural network in which one layer combines outputs from the previous layer.
 
-**What was actually trained?** The selected SVM uses `C=1`, balanced class weights, word units appearing in at least two training documents and character units in at least three. The MLP uses 96 then 32 hidden units, tests validation AP after each training pass and keeps the best checkpoint. An optional BiomedBERT runner exists. The published comparison contains the five trained models in the table. [Recorded metrics](../results/ade_metrics.json) · [NB-SVM method](https://aclanthology.org/P12-2018/) · [Optional transformer runner](../projects/adverse_event_triage/biomedbert.py)
+**What was actually trained?** The selected SVM uses `C=1`, balanced class weights, word units appearing in at least two training documents and character units in at least three. The MLP uses 96 then 32 hidden units, tests validation AP after each training pass and keeps the best checkpoint. An optional BiomedBERT runner exists. The published comparison contains the five trained models in the table. [Recorded metrics](../results/ade_metrics.json) · [NB-SVM method](https://aclanthology.org/P12-2018/) · [Optional transformer runner](../adverse_event_triage/biomedbert.py)
 
 <a id="results"></a>
 ## 6. Read the results as a safety reviewer
@@ -147,7 +147,7 @@ Start with the counts. Imagine placing each test sentence in a box according to 
 
 **Why plain accuracy would be misleading.** A rule that labelled every sentence negative would get 3,336 of 4,193 right, about 79.6% accuracy. It would send zero relevant sentences to a reviewer. That is why this experiment measures the contents of the queue and what it misses.
 
-**How uncertain is F1?** The code repeatedly resamples held-out article groups, keeping related sentences together, then recomputes F1. The middle 95% of 2,000 resamples ran from **67.4% to 72.8%**. This describes sampling variation within this benchmark. A new hospital, journal or reporting channel could differ for other reasons. [Metric calculations and bootstrap](../projects/adverse_event_triage/benchmark.py) · [Results](../results/ade_metrics.json) · [Ranked holdout evidence](../results/ade_ranked_review.csv)
+**How uncertain is F1?** The code repeatedly resamples held-out article groups, keeping related sentences together, then recomputes F1. The middle 95% of 2,000 resamples ran from **67.4% to 72.8%**. This describes sampling variation within this benchmark. A new hospital, journal or reporting channel could differ for other reasons. [Metric calculations and bootstrap](../adverse_event_triage/benchmark.py) · [Results](../results/ade_metrics.json) · [Ranked holdout evidence](../results/ade_ranked_review.csv)
 
 <a id="queue"></a>
 ## 7. Follow six new sentences through the queue
@@ -167,7 +167,7 @@ The repository ships six **fictional demonstration sentences**. Their model scor
 
 **What does the analyst see?** The output CSV contains the original ID, rank, decision score and review flag. Joining the ID back to the input retrieves the original text. In a real workflow, a source link would let a reviewer open the surrounding article. The supplied command expects individual sentences to have already been collected.
 
-**Two ways to use the output.** A literature reviewer can read the higher-scoring passages first. A quality lead can sample lower-scoring passages and check what the prioritisation overlooks. The six examples illustrate the mechanics. Their scores say nothing about how risky a medicine is to a patient. [Exact input](../examples/ade_input.csv) · [Exact output](../examples/ade_queue.csv) · [Scorer](../projects/adverse_event_triage/score.py)
+**Two ways to use the output.** A literature reviewer can read the higher-scoring passages first. A quality lead can sample lower-scoring passages and check what the prioritisation overlooks. The six examples illustrate the mechanics. Their scores say nothing about how risky a medicine is to a patient. [Exact input](../examples/ade_input.csv) · [Exact output](../examples/ade_queue.csv) · [Scorer](../adverse_event_triage/score.py)
 
 **A real benchmark row looks different.** Holdout rank 1 was PMID 8430717, score +2.488, label 1 and queue flag 1. A hash identifies its sentence in the published CSV. The six IDs above belong only to the new-input demonstration. [Holdout row evidence](../results/ade_ranked_review.csv)
 
@@ -195,8 +195,8 @@ Open the repository while signed into a GitHub account with access. Use **Code �
 ```bash
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
-python -m ads_portfolio.ade --out outputs/ade-benchmark
-python -m ads_portfolio.ade_score --input examples/ade_input.csv --review-limit 3 --out outputs/ade_queue.csv
+python -m adverse_event_triage.benchmark --out outputs/ade-benchmark
+python -m adverse_event_triage.score --input examples/ade_input.csv --review-limit 3 --out outputs/ade_queue.csv
 ```
 
 | After the command | What to open or verify |
@@ -221,7 +221,7 @@ python -m ads_portfolio.ade_score --input examples/ade_input.csv --review-limit 
 | Git and GitHub | A version tracker and a repository host | Keep the scripts, pinned source references, results and tests together. |
 | `unittest` | Python’s built-in testing framework | Checks the article grouping, queue counts, threshold and capacity logic, distinct IDs and NB-SVM weighting. |
 
-**Follow the implementation.** Begin with `read_corpus` and `split_data`, then `mixed_tfidf`, `make_triage_model`, `pick_threshold` and `score_model`. For incoming text, follow `read_input`, `score_input` and `build_queue`. [Training code](../projects/adverse_event_triage/benchmark.py) · [New-input scoring](../projects/adverse_event_triage/score.py) · [Benchmark tests](../tests/test_benchmark_guards.py) · [Workflow tests](../tests/test_portfolio_workflows.py)
+**Follow the implementation.** Begin with `read_corpus` and `split_data`, then `mixed_tfidf`, `make_triage_model`, `pick_threshold` and `score_model`. For incoming text, follow `read_input`, `score_input` and `build_queue`. [Training code](../adverse_event_triage/benchmark.py) · [New-input scoring](../adverse_event_triage/score.py) · [Benchmark tests](../tests/test_adverse_event_triage.py) · [Workflow tests](../tests/test_adverse_event_triage.py)
 
 ### Go deeper
 
