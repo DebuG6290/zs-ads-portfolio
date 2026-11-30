@@ -8,6 +8,8 @@ Three projects on drug-safety text triage, prescription forecasting, and code-to
 | NHS prescription forecasting | **17.9% to 15.3% three-month WAPE** for four medicines using validation-based model choices | [Model assignments](results/forecast_policy_assignments.csv) · [Policy scorecard](results/forecast_policy_scorecard.csv) |
 | DocSync retrieval | **57.1% Recall@5 and 76.8% Recall@10** with BM25 on 14 real code changes | [HTTPX replay](examples/docsync_httpx_review.csv) · [Rankings](results/docsync_rankings.csv) |
 
+**Interview preparation.** [Week 1 learning workbook and hands-on lab](docs/week-1/README.md)
+
 ## Illustrated project guides
 
 | Project | Read on GitHub | Printable edition |
